@@ -1,4 +1,4 @@
-# hipaa-guardrails
+# HIPAA Guardrails Skill
 
 AIコーディングエージェントのためのHIPAAガードレール。Claude Code、Codex、Cursor、Gemini CLIなどのエージェントが、医療ソフトウェアをより安全に開発できるようにするスキルです。
 

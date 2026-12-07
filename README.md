@@ -1,4 +1,4 @@
-# hipaa-guardrails
+# HIPAA Guardrails Skill
 
 HIPAA guardrails for AI coding agents. A skill that helps Claude Code, Codex, Cursor, Gemini CLI and other agents build health software more safely.
 
