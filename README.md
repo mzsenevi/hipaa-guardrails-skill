@@ -18,6 +18,8 @@ On first run it scans your repo and creates a `docs/hipaa/` folder: where patien
 
 ![How hipaa-guardrails works: setup mode creates docs/hipaa once, check mode reviews every change](media/workflow.svg)
 
+[![Watch the demo](https://img.youtube.com/vi/NUhIb6LRe44/maxresdefault.jpg)](https://www.youtube.com/watch?v=NUhIb6LRe44)
+
 ## Quick start
 
 Install with the skills CLI:

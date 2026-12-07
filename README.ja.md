@@ -18,6 +18,8 @@ AIエージェントはコードを素早く書きますが、患者の氏名を
 
 ![hipaa-guardrailsの流れ:セットアップモードで一度だけdocs/hipaaを作成し、チェックモードで変更ごとにレビューします](media/workflow.svg)
 
+[![Watch the demo](https://img.youtube.com/vi/NUhIb6LRe44/maxresdefault.jpg)](https://www.youtube.com/watch?v=NUhIb6LRe44)
+
 ## クイックスタート
 
 skills CLIでインストールします。
