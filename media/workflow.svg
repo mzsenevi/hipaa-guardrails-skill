@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 340" width="850" height="340" role="img" aria-labelledby="t d">
+  <title id="t">How hipaa-guardrails works</title>
+  <desc id="d">Setup mode runs once: scan the repo, show the plan, wait for you to confirm, then create docs/hipaa. Check mode runs on every change: compare the change with the docs, report findings as Blocker, Warning or Info, and save a review note without committing.</desc>
+  <style>
+    :root { --ink:#1D2B36; --muted:#5B6B76; --line:#C3CDD3; --node:#FFFFFF; --hot:#D9930B; --hotfill:#FFF4D9; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#E4EBEF; --muted:#98A9B3; --line:#3E4D57; --node:#18232B; --hot:#F0B23A; --hotfill:#3A2D0E; }
+    }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    .row { fill:var(--muted); font-size:13px; font-weight:600; }
+    .title { fill:var(--ink); font-size:15px; font-weight:600; }
+    .sub { fill:var(--muted); font-size:12px; }
+    .note { fill:var(--muted); font-size:11.5px; }
+    .box { fill:var(--node); stroke:var(--line); stroke-width:1.5; animation:step 12s linear infinite; }
+    .wire { stroke:var(--line); stroke-width:1.5; fill:none; }
+    .dash { stroke:var(--line); stroke-width:1.5; fill:none; stroke-dasharray:4 5; }
+    .arrow { fill:var(--line); }
+    .chip { font-size:11px; font-weight:600; fill:#FFFFFF; }
+    @keyframes step {
+      0%, 11% { stroke:var(--hot); fill:var(--hotfill); stroke-width:2.5; }
+      14%, 100% { stroke:var(--line); fill:var(--node); stroke-width:1.5; }
+    }
+    .s1 { animation-delay:0s; } .s2 { animation-delay:1.5s; } .s3 { animation-delay:3s; } .s4 { animation-delay:4.5s; }
+    .s5 { animation-delay:6s; } .s6 { animation-delay:7.5s; } .s7 { animation-delay:9s; } .s8 { animation-delay:10.5s; }
+    @media (prefers-reduced-motion: reduce) { .box { animation:none; } }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrow"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="40" class="row">Setup mode, first run</text>
+  <text x="20" y="206" class="row">Check mode, every change</text>
+
+  <!-- connectors, row 1 -->
+  <line x1="200" y1="88" x2="228" y2="88" class="wire" marker-end="url(#a)"/>
+  <line x1="410" y1="88" x2="438" y2="88" class="wire" marker-end="url(#a)"/>
+  <line x1="620" y1="88" x2="648" y2="88" class="wire" marker-end="url(#a)"/>
+  <!-- setup to check -->
+  <path d="M740,120 V152 H6 V254 H16" class="dash" marker-end="url(#a)"/>
+  <!-- connectors, row 2 -->
+  <line x1="200" y1="254" x2="228" y2="254" class="wire" marker-end="url(#a)"/>
+  <line x1="410" y1="254" x2="438" y2="254" class="wire" marker-end="url(#a)"/>
+  <line x1="620" y1="254" x2="648" y2="254" class="wire" marker-end="url(#a)"/>
+  <!-- loop back -->
+  <path d="M740,286 V316 H110 V290" class="dash" marker-end="url(#a)"/>
+  <text x="425" y="332" class="note" text-anchor="middle">next change</text>
+
+  <!-- row 1 nodes -->
+  <rect x="20" y="56" width="180" height="64" rx="10" class="box s1"/>
+  <text x="110" y="84" class="title" text-anchor="middle">Scan the repo</text>
+  <text x="110" y="103" class="sub" text-anchor="middle">read only</text>
+
+  <rect x="230" y="56" width="180" height="64" rx="10" class="box s2"/>
+  <text x="320" y="84" class="title" text-anchor="middle">Show the plan</text>
+  <text x="320" y="103" class="sub" text-anchor="middle">PHI, roles, vendors</text>
+
+  <rect x="440" y="56" width="180" height="64" rx="10" class="box s3"/>
+  <text x="530" y="84" class="title" text-anchor="middle">You confirm</text>
+  <text x="530" y="103" class="sub" text-anchor="middle">nothing written before this</text>
+
+  <rect x="650" y="56" width="180" height="64" rx="10" class="box s4"/>
+  <text x="740" y="84" class="title" text-anchor="middle">docs/hipaa/ created</text>
+  <text x="740" y="103" class="sub" text-anchor="middle">short, plain markdown</text>
+
+  <!-- row 2 nodes -->
+  <rect x="20" y="222" width="180" height="64" rx="10" class="box s5"/>
+  <text x="110" y="250" class="title" text-anchor="middle">Code change</text>
+  <text x="110" y="269" class="sub" text-anchor="middle">feature, fix or review</text>
+
+  <rect x="230" y="222" width="180" height="64" rx="10" class="box s6"/>
+  <text x="320" y="250" class="title" text-anchor="middle">Compare with docs</text>
+  <text x="320" y="269" class="sub" text-anchor="middle">access matrix, vendors</text>
+
+  <rect x="440" y="222" width="180" height="64" rx="10" class="box s7"/>
+  <text x="530" y="246" class="title" text-anchor="middle">Report findings</text>
+  <rect x="455" y="256" width="52" height="18" rx="9" fill="#C0392B"/>
+  <text x="481" y="269" class="chip" text-anchor="middle">Blocker</text>
+  <rect x="511" y="256" width="56" height="18" rx="9" fill="#B9770E"/>
+  <text x="539" y="269" class="chip" text-anchor="middle">Warning</text>
+  <rect x="571" y="256" width="34" height="18" rx="9" fill="#4F6D82"/>
+  <text x="588" y="269" class="chip" text-anchor="middle">Info</text>
+
+  <rect x="650" y="222" width="180" height="64" rx="10" class="box s8"/>
+  <text x="740" y="250" class="title" text-anchor="middle">Review note saved</text>
+  <text x="740" y="269" class="sub" text-anchor="middle">left uncommitted for you</text>
+</svg>
